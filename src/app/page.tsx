@@ -1,8 +1,18 @@
 'use client';
 
+import { Suspense } from 'react';
 import { SearchFilters } from '@/components/SearchFilters';
 import { PokemonList } from '@/components/PokemonList';
 import { ThemeToggle } from '@/components/ThemeToggle';
+
+function SearchContent() {
+  return (
+    <>
+      <SearchFilters />
+      <PokemonList />
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -20,8 +30,9 @@ export default function Home() {
           </p>
         </header>
         
-        <SearchFilters />
-        <PokemonList />
+        <Suspense fallback={<div className="flex justify-center items-center py-8"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div></div>}>
+          <SearchContent />
+        </Suspense>
       </div>
     </div>
   );
